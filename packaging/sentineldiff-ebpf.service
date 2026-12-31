@@ -1,0 +1,17 @@
+[Unit]
+Description=SentinelDiff Linux eBPF kernel network event producer
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/anomaly-detection/sentineldiff/packaging/linux-ebpf-bridge.py /opt/anomaly-detection/sentineldiff /opt/anomaly-detection/sentineldiff/packaging/sentineldiff-ebpf.bt
+Restart=always
+RestartSec=5
+User=root
+NoNewPrivileges=false
+ProtectHome=false
+ProtectSystem=false
+ReadWritePaths=/opt/anomaly-detection/sentineldiff
+
+[Install]
+WantedBy=multi-user.target

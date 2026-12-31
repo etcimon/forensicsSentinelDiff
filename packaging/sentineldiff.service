@@ -1,0 +1,19 @@
+[Unit]
+Description=SentinelDiff host and network anomaly diff service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=-/opt/anomaly-detection/sentineldiff/postgres-mirror.env
+ExecStart=/usr/bin/python3 /opt/anomaly-detection/sentineldiff/sentineldiff.py --root /opt/anomaly-detection/sentineldiff
+Restart=always
+RestartSec=5
+User=root
+NoNewPrivileges=false
+ProtectHome=false
+ProtectSystem=false
+ReadWritePaths=/opt/anomaly-detection/sentineldiff /var/log
+
+[Install]
+WantedBy=multi-user.target

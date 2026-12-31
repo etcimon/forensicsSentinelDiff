@@ -1,0 +1,65 @@
+{
+  "adaptive_polling": true,
+  "backend_event_dedupe_seconds": 60,
+  "backend_ingest_interval_seconds": 0.5,
+  "backend_learning_seconds": 300,
+  "backend_stale_seconds": 45,
+  "base_interval_backend_seconds": 3.0,
+  "base_interval_no_backend_seconds": 1.5,
+  "deep_interval_seconds": 300,
+  "elevated_interval_seconds": 0.75,
+  "elevated_window_seconds": 180,
+  "ephemeral_port_start": 32768,
+  "interval_seconds": 2.0,
+  "log_closed": false,
+  "log_exact_socket_new": false,
+  "log_rotation": {
+    "compresslevel": 6,
+    "enabled": true,
+    "interval_seconds": 300,
+    "max_file_bytes": 8388608,
+    "retention_days": 30
+  },
+  "novelty_threshold": 35,
+  "packet_probe": {
+    "directions": [
+      "outbound"
+    ],
+    "enabled": true,
+    "linux_enabled": true,
+    "max_concurrent": 2,
+    "max_payload_bytes": 256,
+    "ring_enabled": true,
+    "ring_max_packets": 2048,
+    "ring_retention_seconds": 60,
+    "scopes": [
+      "public"
+    ],
+    "timeout_seconds": 8.0,
+    "trigger_kinds": [
+      "process_network_identity",
+      "process_remote_ip_port",
+      "unattributed_remote_ip_port"
+    ],
+    "windows_pktmon_enabled": false
+  },
+  "quiet_after_seconds": 300,
+  "quiet_interval_backend_seconds": 6.0,
+  "quiet_interval_no_backend_seconds": 3.0,
+  "track_ephemeral_udp": false,
+  "track_loopback": false,
+  "traffic_stats": {
+    "daily_retention_days": 30,
+    "daily_rollup_enabled": true,
+    "daily_rollup_interval_seconds": 300,
+    "detail_retention_hours": 24,
+    "enabled": true,
+    "windows_estats_enabled": true,
+    "windows_estats_fast_enable_seconds": 0.1
+  },
+  "watch_window_seconds": 60,
+  "process_activity": {
+    "enabled": true,
+    "snapshot_ttl_seconds": 2.0
+  }
+}

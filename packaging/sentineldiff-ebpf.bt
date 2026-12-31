@@ -1,0 +1,179 @@
+/* SentinelDiff bpftrace producer: IPv4/IPv6 connect/sendto events.
+ * Output is pipe-delimited for robust parsing by linux-ebpf-bridge.py. */
+tracepoint:syscalls:sys_enter_connect
+/args->addrlen >= 8/
+{
+  $sa = (struct sockaddr *)args->uservaddr;
+  if ($sa->sa_family == 2) {
+    $in = (struct sockaddr_in *)args->uservaddr;
+    printf("SD|connect|%d|%s|%d.%d.%d.%d|%d|%d\n", pid, comm,
+      $in->sin_addr.s_addr & 0xff,
+      ($in->sin_addr.s_addr >> 8) & 0xff,
+      ($in->sin_addr.s_addr >> 16) & 0xff,
+      ($in->sin_addr.s_addr >> 24) & 0xff,
+      (($in->sin_port & 0xff) << 8) | (($in->sin_port >> 8) & 0xff),
+      args->fd);
+    @netfd[pid, args->fd] = 1;
+  }
+  if ($sa->sa_family == 10) {
+    $in6 = (struct sockaddr_in6 *)args->uservaddr;
+    printf("SD6|connect|%d|%s|%x:%x:%x:%x:%x:%x:%x:%x:%x:%x:%x:%x:%x:%x:%x:%x|%d|%d\n", pid, comm,
+      $in6->sin6_addr.in6_u.u6_addr8[0], $in6->sin6_addr.in6_u.u6_addr8[1],
+      $in6->sin6_addr.in6_u.u6_addr8[2], $in6->sin6_addr.in6_u.u6_addr8[3],
+      $in6->sin6_addr.in6_u.u6_addr8[4], $in6->sin6_addr.in6_u.u6_addr8[5],
+      $in6->sin6_addr.in6_u.u6_addr8[6], $in6->sin6_addr.in6_u.u6_addr8[7],
+      $in6->sin6_addr.in6_u.u6_addr8[8], $in6->sin6_addr.in6_u.u6_addr8[9],
+      $in6->sin6_addr.in6_u.u6_addr8[10], $in6->sin6_addr.in6_u.u6_addr8[11],
+      $in6->sin6_addr.in6_u.u6_addr8[12], $in6->sin6_addr.in6_u.u6_addr8[13],
+      $in6->sin6_addr.in6_u.u6_addr8[14], $in6->sin6_addr.in6_u.u6_addr8[15],
+      (($in6->sin6_port & 0xff) << 8) | (($in6->sin6_port >> 8) & 0xff),
+      args->fd);
+    @netfd[pid, args->fd] = 1;
+  }
+}
+
+tracepoint:syscalls:sys_enter_sendto
+/args->addr != 0 && args->addr_len >= 8/
+{
+  $sa = (struct sockaddr *)args->addr;
+  if ($sa->sa_family == 2) {
+    $in = (struct sockaddr_in *)args->addr;
+    printf("SD|sendto|%d|%s|%d.%d.%d.%d|%d|%d\n", pid, comm,
+      $in->sin_addr.s_addr & 0xff,
+      ($in->sin_addr.s_addr >> 8) & 0xff,
+      ($in->sin_addr.s_addr >> 16) & 0xff,
+      ($in->sin_addr.s_addr >> 24) & 0xff,
+      (($in->sin_port & 0xff) << 8) | (($in->sin_port >> 8) & 0xff),
+      args->fd);
+    @netfd[pid, args->fd] = 1;
+    @outfd[tid] = args->fd + 1;
+  }
+  if ($sa->sa_family == 10) {
+    $in6 = (struct sockaddr_in6 *)args->addr;
+    printf("SD6|sendto|%d|%s|%x:%x:%x:%x:%x:%x:%x:%x:%x:%x:%x:%x:%x:%x:%x:%x|%d|%d\n", pid, comm,
+      $in6->sin6_addr.in6_u.u6_addr8[0], $in6->sin6_addr.in6_u.u6_addr8[1],
+      $in6->sin6_addr.in6_u.u6_addr8[2], $in6->sin6_addr.in6_u.u6_addr8[3],
+      $in6->sin6_addr.in6_u.u6_addr8[4], $in6->sin6_addr.in6_u.u6_addr8[5],
+      $in6->sin6_addr.in6_u.u6_addr8[6], $in6->sin6_addr.in6_u.u6_addr8[7],
+      $in6->sin6_addr.in6_u.u6_addr8[8], $in6->sin6_addr.in6_u.u6_addr8[9],
+      $in6->sin6_addr.in6_u.u6_addr8[10], $in6->sin6_addr.in6_u.u6_addr8[11],
+      $in6->sin6_addr.in6_u.u6_addr8[12], $in6->sin6_addr.in6_u.u6_addr8[13],
+      $in6->sin6_addr.in6_u.u6_addr8[14], $in6->sin6_addr.in6_u.u6_addr8[15],
+      (($in6->sin6_port & 0xff) << 8) | (($in6->sin6_port >> 8) & 0xff),
+      args->fd);
+    @netfd[pid, args->fd] = 1;
+    @outfd[tid] = args->fd + 1;
+  }
+}
+
+tracepoint:syscalls:sys_enter_sendto
+/args->addr == 0 && @netfd[pid, args->fd] == 1/
+{
+  @outfd[tid] = args->fd + 1;
+}
+
+tracepoint:syscalls:sys_exit_sendto
+/@outfd[tid] != 0/
+{
+  $fd = @outfd[tid] - 1;
+  if (args->ret > 0) {
+    printf("SB|up|%d|%d|%d\n", pid, $fd, args->ret);
+  }
+  delete(@outfd[tid]);
+}
+
+tracepoint:syscalls:sys_enter_write
+/@netfd[pid, args->fd] == 1/
+{
+  @outfd[tid] = args->fd + 1;
+}
+
+tracepoint:syscalls:sys_exit_write
+/@outfd[tid] != 0/
+{
+  $fd = @outfd[tid] - 1;
+  if (args->ret > 0) {
+    printf("SB|up|%d|%d|%d\n", pid, $fd, args->ret);
+  }
+  delete(@outfd[tid]);
+}
+
+tracepoint:syscalls:sys_enter_sendmsg
+/@netfd[pid, args->fd] == 1/
+{
+  @outfd[tid] = args->fd + 1;
+}
+
+tracepoint:syscalls:sys_exit_sendmsg
+/@outfd[tid] != 0/
+{
+  $fd = @outfd[tid] - 1;
+  if (args->ret > 0) {
+    printf("SB|up|%d|%d|%d\n", pid, $fd, args->ret);
+  }
+  delete(@outfd[tid]);
+}
+
+tracepoint:syscalls:sys_enter_read
+/@netfd[pid, args->fd] == 1/
+{
+  @infd[tid] = args->fd + 1;
+}
+
+tracepoint:syscalls:sys_exit_read
+/@infd[tid] != 0/
+{
+  $fd = @infd[tid] - 1;
+  if (args->ret > 0) {
+    printf("SB|down|%d|%d|%d\n", pid, $fd, args->ret);
+  }
+  delete(@infd[tid]);
+}
+
+tracepoint:syscalls:sys_enter_recvfrom
+/@netfd[pid, args->fd] == 1/
+{
+  @infd[tid] = args->fd + 1;
+}
+
+tracepoint:syscalls:sys_exit_recvfrom
+/@infd[tid] != 0/
+{
+  $fd = @infd[tid] - 1;
+  if (args->ret > 0) {
+    printf("SB|down|%d|%d|%d\n", pid, $fd, args->ret);
+  }
+  delete(@infd[tid]);
+}
+
+tracepoint:syscalls:sys_enter_recvmsg
+/@netfd[pid, args->fd] == 1/
+{
+  @infd[tid] = args->fd + 1;
+}
+
+tracepoint:syscalls:sys_exit_recvmsg
+/@infd[tid] != 0/
+{
+  $fd = @infd[tid] - 1;
+  if (args->ret > 0) {
+    printf("SB|down|%d|%d|%d\n", pid, $fd, args->ret);
+  }
+  delete(@infd[tid]);
+}
+
+tracepoint:syscalls:sys_enter_close
+{
+  delete(@netfd[pid, args->fd]);
+}
+
+/* Raw socket creation capture: AF_INET/AF_INET6 SOCK_RAW sockets are the
+ * software-layer protocol manipulation primitive. The type field carries
+ * SOCK_CLOEXEC/SOCK_NONBLOCK flags OR'd in, so mask with 0xf before matching
+ * SOCK_RAW(3) — unmasked comparison is a silent evasion hole. Filtering
+ * happens in-kernel; only raw creations reach userspace. */
+tracepoint:syscalls:sys_enter_socket
+/(args->family == 2 || args->family == 10) && (args->type & 0xf) == 3/
+{
+  printf("SR|%d|%s|%d|%d\n", pid, comm, args->protocol, args->family);
+}

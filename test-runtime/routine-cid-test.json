@@ -1,0 +1,81 @@
+{
+  "actionable_count": 0,
+  "analysis_cleanup": {
+    "enabled": false,
+    "reason": "analysis storage disabled"
+  },
+  "analysis_db": null,
+  "classification_config": "C:\\Users\\etcim\\forensics\\sentineldiff\\classification-config.json",
+  "classification_counts": {},
+  "computer_id": "a8caa981-e7eb-4679-8501-00e539cdf707",
+  "database": "test-runtime\\pg-startup-nonempty\\logs\\sentineldiff.sqlite",
+  "domain_cache": {
+    "db": null,
+    "enabled": false,
+    "entries": 0,
+    "errors": [],
+    "sources": 0
+  },
+  "finding_count": 0,
+  "firewall_applied": false,
+  "ip_intelligence": {
+    "enabled": false,
+    "reason": "module unavailable or disabled"
+  },
+  "json_report": "test-runtime\\pg-startup-nonempty\\logs\\analysis\\actionables-20261208T173101Z.json",
+  "kernel_module_review": {
+    "counts": {},
+    "event_count": 0,
+    "manual_validation_required": false
+  },
+  "late_domain_hits": 0,
+  "latest_json": "test-runtime\\pg-startup-nonempty\\logs\\analysis\\latest-actionables.json",
+  "latest_markdown": "test-runtime\\pg-startup-nonempty\\logs\\analysis\\latest-analysis.md",
+  "manual_only": true,
+  "markdown_report": "test-runtime\\pg-startup-nonempty\\logs\\analysis\\analysis-20261208T173101Z.md",
+  "packet_probe_attached": 0,
+  "packet_probes_scanned": 0,
+  "policy_downgraded_count": 0,
+  "process_walk": {
+    "attempted": 0,
+    "enabled": false,
+    "reason": "disabled by runtime configuration or command line",
+    "succeeded": 0
+  },
+  "raw_events_scanned": 1,
+  "retention_aggregation": {
+    "aggregated_source_rows": 0,
+    "group_rows": 0
+  },
+  "retention_aggregation_enabled": true,
+  "rotated_log_rows_ingested": 0,
+  "rotated_log_validation": {
+    "enabled": false,
+    "reason": "disabled by command line"
+  },
+  "run_id": null,
+  "sqlite_analysis_stored": false,
+  "sqlite_events_scanned": 1,
+  "traffic_attached": 0,
+  "traffic_daily_meta": {
+    "enabled": true,
+    "error": null,
+    "history_days": 30,
+    "oldest_day": "2026-11-08"
+  },
+  "traffic_daily_reassessment": {
+    "attached": 0,
+    "enabled": true,
+    "reclassified_down": 0,
+    "reclassified_up": 0
+  },
+  "traffic_daily_rows_scanned": 0,
+  "traffic_process_context": {
+    "attached": 0,
+    "enabled": true,
+    "high_transfer_flagged": 0,
+    "service_role_reclassified": 0
+  },
+  "traffic_rows_scanned": 0,
+  "window_hours": 24.0
+}

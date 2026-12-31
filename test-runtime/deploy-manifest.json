@@ -1,0 +1,156 @@
+{
+  "entries": [
+    {
+      "local": "sentineldiff.py",
+      "remote": "sentineldiff.py",
+      "sha256": "37b651d8957e2fbf289aac027b4bf0f321e2ad007cb33a2eb7062bb9fee177df"
+    },
+    {
+      "local": "investigate.py",
+      "remote": "investigate.py",
+      "sha256": "348e5807c4b062cc47f7cbb8f119cbe50e992b4f02bf2f88bfc2749389dae977"
+    },
+    {
+      "local": "routine_analysis.py",
+      "remote": "routine_analysis.py",
+      "sha256": "34f4dc27fbeb31fbe4c21fbd9662f9a593eb459a4a6489129a41c1b51a3098ce"
+    },
+    {
+      "local": "analysis_retention.py",
+      "remote": "analysis_retention.py",
+      "sha256": "d89bbdf8c7cc7b400e2c926613707ca591b08efea7c16e91b2aa6701e23984af"
+    },
+    {
+      "local": "sqlite_query_log.py",
+      "remote": "sqlite_query_log.py",
+      "sha256": "1f57f662d3fcd43d67b5f6267d9aa67811e3d1c126cf0fe74f3d680d5a94f22e"
+    },
+    {
+      "local": "process_walker.py",
+      "remote": "process_walker.py",
+      "sha256": "4c3a24f4ea7ba7ee40fab987be9abb8a2fd15805eadec9debee2acae489a8300"
+    },
+    {
+      "local": "packet_probe.py",
+      "remote": "packet_probe.py",
+      "sha256": "0d5d781e7796c013579074764f7e3a42fbbaab9f365af4e2a89a21128f164e40"
+    },
+    {
+      "local": "traffic_stats.py",
+      "remote": "traffic_stats.py",
+      "sha256": "ef84b2011f880cc289de2dd32f8bb37c370e61cccfa55276644aecea07fda0ec"
+    },
+    {
+      "local": "traffic_review.py",
+      "remote": "traffic_review.py",
+      "sha256": "0621d7f6df5b2250078c745a85c6c955f833981a554bdb5141b8284be2a0f714"
+    },
+    {
+      "local": "process_privilege.py",
+      "remote": "process_privilege.py",
+      "sha256": "539e5bcc01ddf3d530d5f50def573354338d65b0acd8190e64508c6710617ffd"
+    },
+    {
+      "local": "process_integrity.py",
+      "remote": "process_integrity.py",
+      "sha256": "888098505e2bc6b4764fc8dfa3ca1ed526638dc3c8b543bca86e48ff05c89ea0"
+    },
+    {
+      "local": "dovecot_monitor.py",
+      "remote": "dovecot_monitor.py",
+      "sha256": "0f01a8de0b765f3cd4779f2eeabf024d3754f7d42a394a05a3d4ed696891c726"
+    },
+    {
+      "local": "window_activity.py",
+      "remote": "window_activity.py",
+      "sha256": "3e0992c46c6c66ba0312873b6dc36ecadab6eb4f5b19082d8aeb90ff6590d5f3"
+    },
+    {
+      "local": "ip_intel.py",
+      "remote": "ip_intel.py",
+      "sha256": "fd5a3230362bbbc6d18daf118f6b0861ab77a230e3f4ce92979881f8afe4cba7"
+    },
+    {
+      "local": "local_ipdb.py",
+      "remote": "local_ipdb.py",
+      "sha256": "fad7746f50f5e82b27828febfda400ec4f3e52071e9d212f9d49cb686dfdd4f7"
+    },
+    {
+      "local": "classification-config.json",
+      "remote": "classification-config.json",
+      "sha256": "dc10b668a4e41d2dc95e625e8f79b6768a819f44758bb5fa62301769ce509ce0"
+    },
+    {
+      "local": "config.json",
+      "remote": "config.json",
+      "sha256": "1e0d0624477febf894573d8dad47e11a5e940d499ef67aa7f1a1f1f660442f9c"
+    },
+    {
+      "local": "AGENTS.md",
+      "remote": "AGENTS.md",
+      "sha256": "319d3c05bf5130175b030ffc2fcfe123846e9bbe821257fec8c884b97e2026cc"
+    },
+    {
+      "local": "AGENTS-policy-runtime.md",
+      "remote": "AGENTS-policy-runtime.md",
+      "sha256": "dc818e643ffbf957fc9ef0e10d2147e9fb6a1aebb435e97efd7cdd37415d885d"
+    },
+    {
+      "local": "README.md",
+      "remote": "README.md",
+      "sha256": "61e0c6fe4a6f71bc8641d26b3c4ea2d4408172c859f98f7df8e1566271aae72f"
+    },
+    {
+      "local": "docs/ai-response-workflow.md",
+      "remote": "docs/ai-response-workflow.md",
+      "sha256": "60a81200ce1739fd449c1cbeadf8146f61515ad9cbbbbbfca23661de8ee35dbc"
+    },
+    {
+      "local": "docs/architecture.md",
+      "remote": "docs/architecture.md",
+      "sha256": "a868d707e9f749c70d90b04be7881981e1a93fcb09cea403ef7bcffae09f7ee1"
+    },
+    {
+      "local": "response/firewall_response.py",
+      "remote": "response/firewall_response.py",
+      "sha256": "45606807d55c663bf235162361f01309007bd02b3ab787b8d00e719b8c2309fb"
+    },
+    {
+      "local": "response/SentinelFirewall.ps1",
+      "remote": "response/SentinelFirewall.ps1",
+      "sha256": "d9e609c08425b8dffe7ec00bcd5cc5274a9122f998aec22525275fe1e1cd2763"
+    },
+    {
+      "local": "response/SentinelSimplewall.ps1",
+      "remote": "response/SentinelSimplewall.ps1",
+      "sha256": "35f95e924d3e68997341f62fb8018e2aae52b0a8f4f02d00ed43d1bdd79f0ac4"
+    },
+    {
+      "local": "response/setup-linux-firehol.sh",
+      "remote": "response/setup-linux-firehol.sh",
+      "sha256": "264f39bfcdf22967137bd78b186635c697d8e20f373f5ed40854d59e523aeda8"
+    },
+    {
+      "local": "packaging/linux-ebpf-bridge.py",
+      "remote": "packaging/linux-ebpf-bridge.py",
+      "sha256": "4e5e1f5eaf64b96f503b7bed2c16129677a3a0754e65dee5a32ed116092af9d1"
+    },
+    {
+      "local": "packaging/sentineldiff-ebpf.bt",
+      "remote": "packaging/sentineldiff-ebpf.bt",
+      "sha256": "bafaf067f1d4085f28abeffe4ddaf75e42761a06cc95895f5152869f9b64864e"
+    },
+    {
+      "local": "packaging/sentineldiff.service",
+      "remote": "/etc/systemd/system/sentineldiff.service",
+      "sha256": "414dbd56d3b243e78c13c93ed2bb149c102ab227debb21251b39d5843b897536",
+      "absolute_remote": true
+    },
+    {
+      "local": "packaging/sentineldiff-ebpf.service",
+      "remote": "/etc/systemd/system/sentineldiff-ebpf.service",
+      "sha256": "2fa8ba2fd702638a4f0124891e00f38c2bf4c983a67509e7b82e1263daf4d5be",
+      "absolute_remote": true
+    }
+  ]
+}

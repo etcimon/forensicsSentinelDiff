@@ -1,0 +1,341 @@
+{
+  "actionable_actions": [
+    "review_block_candidate",
+    "telemetry_policy_candidate"
+  ],
+  "actions": {
+    "malware_suspected": "review_block_candidate",
+    "management_sensitive": "do_not_block_management_endpoint",
+    "operational_or_benign": "report_only",
+    "suspicious": "review_block_candidate",
+    "telemetry_likely": "telemetry_policy_candidate",
+    "trojan_like": "review_block_candidate",
+    "unknown_review": "investigate_only"
+  },
+  "custom_rules": [
+    {
+      "name": "devin-first-party-https",
+      "enabled": true,
+      "classification": "operational_or_benign",
+      "action": "report_only",
+      "confidence": "high",
+      "actionable": false,
+      "match": {
+        "process_regex": "^devin\\.exe$",
+        "exe_regex": "[\\\\/]devin[\\\\/]",
+        "direction": "outbound",
+        "protocol": "tcp",
+        "port": 443
+      },
+      "reason": "Devin desktop/CLI is first-party operator tooling installed under AppData/Local/Programs/Devin. Its tcp/443 traffic is the product sync/API plane (overwhelmingly to Google Cloud and CDN infrastructure). Process name plus install-path anchoring reduces masquerade scope; ephemeral/non-443 Devin traffic intentionally remains review-visible."
+    },
+    {
+      "action": "telemetry_policy_candidate",
+      "actionable": true,
+      "classification": "telemetry_likely",
+      "confidence": "medium",
+      "enabled": true,
+      "match": {
+        "cmdline_regex": "sentry_telemetry|sentry_environment",
+        "process_regex": "language_server_windows_x64\\.exe"
+      },
+      "name": "codeium-sentry-telemetry",
+      "reason": "The Windsurf/Codeium language-server command line explicitly enables Sentry telemetry, so matching external traffic is treated as vendor telemetry policy evidence rather than a trojan indicator."
+    },
+    {
+      "action": "review_block_candidate",
+      "actionable": true,
+      "classification": "trojan_like",
+      "confidence": "medium",
+      "enabled": false,
+      "match": {
+        "cmdline_regex": "downloadstring|invoke-webrequest|encodedcommand",
+        "direction": "outbound"
+      },
+      "name": "temporary-download-cradle-example",
+      "reason": "Example disabled rule showing how download/encoded-command execution patterns can be elevated at runtime.",
+      "risk_score_adjust": 2
+    }
+  ],
+  "documentation": {
+    "custom_rule_fields": "match supports process/process_regex, exe/exe_regex, cmdline/cmdline_regex, ptr/ptr_regex, target/target_regex, direction, protocol, port, events. Classification and action are explicit; actionable still requires a public target.",
+    "domain_categorization": "Curated seed categories and dynamically cached Blocklist Project AdGuard lists are evidence categories only. Their original block/allow posture is ignored; matches never apply firewall actions. Cache files and domain-intel.sqlite live under logs/domain-cache by default.",
+    "list_semantics": "A named list replaces the built-in default; extra_<name> appends and exclude_<name> removes without replacing the base list.",
+    "process_walk": "process_walk controls automatic read-only root-cause walking for high-risk classifications; it does not execute cleaning actions.",
+    "purpose": "Runtime classification policy for routine_analysis.py. The file is re-read on every manual analysis run.",
+    "traffic_daily_reassessment": "Daily traffic rollups are historical categorical evidence. They can adjust review classification for otherwise unknown findings but never apply enforcement and never prove exact per-day wire totals."
+  },
+  "domain_categorization": {
+    "cache_dir": "domain-cache",
+    "cache_hours": 24,
+    "enabled": true,
+    "sources": [
+      {
+        "category": "phishing_host",
+        "classification_hint": "suspicious",
+        "enabled": true,
+        "name": "blocklistproject-phishing",
+        "url": "https://blocklistproject.github.io/Lists/adguard/phishing-ags.txt",
+        "weight": 4
+      },
+      {
+        "category": "ransomware_host",
+        "classification_hint": "suspicious",
+        "enabled": true,
+        "name": "blocklistproject-ransomware",
+        "url": "https://blocklistproject.github.io/Lists/adguard/ransomware-ags.txt",
+        "weight": 5
+      },
+      {
+        "category": "scam_host",
+        "classification_hint": "suspicious",
+        "enabled": true,
+        "name": "blocklistproject-scam",
+        "url": "https://blocklistproject.github.io/Lists/adguard/scam-ags.txt",
+        "weight": 4
+      },
+      {
+        "category": "fraud_host",
+        "classification_hint": "suspicious",
+        "enabled": true,
+        "name": "blocklistproject-fraud",
+        "url": "https://blocklistproject.github.io/Lists/adguard/fraud-ags.txt",
+        "weight": 4
+      },
+      {
+        "category": "redirect_host",
+        "classification_hint": "suspicious",
+        "enabled": true,
+        "name": "blocklistproject-redirect",
+        "url": "https://blocklistproject.github.io/Lists/adguard/redirect-ags.txt",
+        "weight": 3
+      },
+      {
+        "category": "crypto_abuse_host",
+        "classification_hint": "suspicious",
+        "enabled": true,
+        "name": "blocklistproject-crypto",
+        "url": "https://blocklistproject.github.io/Lists/adguard/crypto-ags.txt",
+        "weight": 3
+      },
+      {
+        "category": "tracking_host",
+        "classification_hint": "telemetry_likely",
+        "enabled": true,
+        "name": "blocklistproject-tracking",
+        "url": "https://blocklistproject.github.io/Lists/adguard/tracking-ags.txt",
+        "weight": 1
+      },
+      {
+        "category": "advertising_host",
+        "classification_hint": "telemetry_likely",
+        "enabled": true,
+        "name": "blocklistproject-ads",
+        "url": "https://blocklistproject.github.io/Lists/adguard/ads-ags.txt",
+        "weight": 1
+      },
+      {
+        "category": "malware_host",
+        "classification_hint": "suspicious",
+        "enabled": false,
+        "name": "blocklistproject-malware",
+        "note": "large list; enable deliberately after accepting first-download size",
+        "url": "https://blocklistproject.github.io/Lists/adguard/malware-ags.txt",
+        "weight": 5
+      },
+      {
+        "name": "tuantmb-dynamic-dns",
+        "url": "https://gist.github.com/tuantmb/089946c64a943b1db47178fc5e11ae51/raw/dynamic-dns.txt",
+        "enabled": true,
+        "category": "dynamic_dns_provider",
+        "classification_hint": "unknown_review",
+        "weight": 1,
+        "note": "dynamic DNS is shared legitimate infrastructure and abuse-prone user-controlled naming; use as risk context, never as a standalone malicious verdict"
+      }
+    ],
+    "timeout_seconds": 15
+  },
+  "download_cradle_regex": "invoke-webrequest|invoke-restmethod|downloadstring|downloadfile|start-bitstransfer|certutil\\s+.*-urlcache|curl\\.exe?\\s+.*https?://|wget\\.exe?\\s+.*https?://|base64|encodedcommand|frombase64string|(^|\\s)-(e|enc|ec)(\\s|$)",
+  "lists": {
+    "common_ports": [
+      20,
+      21,
+      22,
+      25,
+      53,
+      80,
+      110,
+      123,
+      143,
+      443,
+      465,
+      587,
+      993,
+      995,
+      3389,
+      5985,
+      5986
+    ],
+    "management_ports": [
+      22,
+      3389,
+      5985,
+      5986
+    ],
+    "operational_process_hints": [
+      "adguardhome",
+      "chrome.exe",
+      "devin.exe",
+      "dovecot",
+      "firefox.exe",
+      "imap-login",
+      "master",
+      "msedge.exe",
+      "nginx",
+      "postfix",
+      "radicale",
+      "sshd",
+      "sshd-session",
+      "thunderbird.exe"
+    ],
+    "script_interpreters": [
+      "bash",
+      "bitsadmin.exe",
+      "certutil.exe",
+      "cmd.exe",
+      "cscript.exe",
+      "curl",
+      "curl.exe",
+      "mshta.exe",
+      "node",
+      "node.exe",
+      "perl",
+      "php",
+      "powershell.exe",
+      "pwsh.exe",
+      "python",
+      "python.exe",
+      "python3",
+      "pythonw.exe",
+      "regsvr32.exe",
+      "rundll32.exe",
+      "sh",
+      "wget",
+      "wget.exe",
+      "wscript.exe"
+    ],
+    "system_image_names": [
+      "csrss.exe",
+      "init",
+      "kthreadd",
+      "lsass.exe",
+      "services.exe",
+      "smss.exe",
+      "sshd",
+      "sshd-session",
+      "svchost.exe",
+      "systemd",
+      "wininit.exe",
+      "winlogon.exe"
+    ],
+    "telemetry_process_hints": [
+      "compattelrunner.exe",
+      "crashpad_handler.exe",
+      "crashreporter.exe",
+      "diagtrack",
+      "googlecrashhandler.exe",
+      "googleupdate.exe",
+      "maintenanceservice.exe",
+      "microsoftedgeupdate.exe",
+      "mozilla maintenance service.exe",
+      "updater.exe"
+    ],
+    "telemetry_text_hints": [
+      "adobe.io",
+      "adobestats",
+      "crashpad",
+      "crashreport",
+      "doubleclick",
+      "google-analytics",
+      "measurement",
+      "microsoftupdate",
+      "mozilla.org",
+      "oca.telemetry",
+      "sentry",
+      "telemetry",
+      "update.googleapis",
+      "vortex.data.microsoft",
+      "watson.telemetry",
+      "windowsupdate"
+    ]
+  },
+  "process_walk": {
+    "classifications": [
+      "malware_suspected",
+      "trojan_like",
+      "suspicious"
+    ],
+    "enabled": true,
+    "limit": 3,
+    "note": "Read-only process walking is part of manual analysis. Disable or tune here without editing Python. Cleaning remains manual and requires explicit entry IDs plus --apply --confirm-policy.",
+    "required_for_block_classes": [
+      "malware_suspected",
+      "trojan_like",
+      "suspicious"
+    ],
+    "timeout_seconds": 55
+  },
+  "thresholds": {
+    "malware_suspected": 8,
+    "suspicious": 4,
+    "trojan_like": 6
+  },
+  "traffic_daily_reassessment": {
+    "enabled": true,
+    "escalate_repeated_upload_anomaly": true,
+    "high_volume_bytes": 52428800,
+    "history_days": 30,
+    "low_volume_bytes": 1048576,
+    "reclassify_recurring_operational": true,
+    "sustained_days": 3,
+    "upload_dominance_min_bytes": 10485760,
+    "upload_dominance_ratio": 10
+  },
+  "version": 1,
+  "weights": {
+    "download_cradle": 3,
+    "integrity_changed": 4,
+    "missing_path": 1,
+    "one_shot_public": 1,
+    "randomish_name": 3,
+    "script_interpreter": 1,
+    "system_mismatch": 4,
+    "temp_path": 3,
+    "unattributed": 3,
+    "unusual_public_port": 1,
+    "user_writable": 1,
+    "backgrounded_risky_process": 1,
+    "active_foreground_reduction": 1,
+    "elevated_risky_process": 1
+  },
+  "ip_intelligence": {
+    "enabled": true,
+    "cache_db": "ip-intel.sqlite",
+    "cache_days": 30,
+    "rdap_enabled": false,
+    "rdap_timeout_seconds": 8,
+    "rdap_workers": 6,
+    "max_rdap_lookups": 40,
+    "geolite_asn_db": "",
+    "geolite_country_db": "",
+    "geolite_city_db": "geoip/GeoLite2-City.mmdb",
+    "geolite_mirror_enabled": false,
+    "geolite_mirror_url_template": "https://github.com/P3TERX/GeoLite.mmdb/raw/download/{edition}.mmdb",
+    "geolite_refresh_days": 7,
+    "local_ipdb_enabled": true,
+    "local_ipdb_url": "https://iptoasn.com/data/ip2asn-combined.tsv.gz",
+    "local_ipdb_db": "ip2asn.sqlite",
+    "local_ipdb_archive": "ip2asn-combined.tsv.gz",
+    "local_ipdb_refresh_hours": 24
+  }
+}

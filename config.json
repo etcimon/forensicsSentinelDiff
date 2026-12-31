@@ -1,0 +1,199 @@
+{
+  "adaptive_polling": true,
+  "backend_event_dedupe_seconds": 60,
+  "backend_ingest_interval_seconds": 0.5,
+  "backend_learning_seconds": 300,
+  "backend_stale_seconds": 45,
+  "base_interval_backend_seconds": 3.0,
+  "base_interval_no_backend_seconds": 1.5,
+  "deep_interval_seconds": 300,
+  "dovecot_monitor": {
+    "enabled": true,
+    "interval_seconds": 60
+  },
+  "elevated_interval_seconds": 0.75,
+  "elevated_window_seconds": 180,
+  "ephemeral_port_start": 32768,
+  "interval_seconds": 2.0,
+  "kernel_modules": {
+    "enabled": true,
+    "track_metadata_changes": true
+  },
+  "log_closed": false,
+  "log_exact_socket_new": false,
+  "log_rotation": {
+    "compresslevel": 6,
+    "enabled": true,
+    "interval_seconds": 300,
+    "max_file_bytes": 8388608,
+    "retention_days": 30
+  },
+  "novelty_threshold": 35,
+  "packet_probe": {
+    "directions": [
+      "outbound"
+    ],
+    "enabled": true,
+    "linux_enabled": true,
+    "max_concurrent": 2,
+    "max_payload_bytes": 256,
+    "ring_enabled": true,
+    "ring_max_packets": 2048,
+    "ring_retention_seconds": 60,
+    "scopes": [
+      "public"
+    ],
+    "timeout_seconds": 8.0,
+    "trigger_kinds": [
+      "process_network_identity",
+      "process_remote_ip_port",
+      "unattributed_remote_ip_port"
+    ],
+    "windows_pktmon_enabled": false
+  },
+  "performance": {
+    "async_event_ingest_enabled": true,
+    "async_event_severities": [
+      "trace",
+      "debug",
+      "notice"
+    ],
+    "backend_health_cache_seconds": 1.0,
+    "category_touch_batch": 512,
+    "category_touch_interval_seconds": 30,
+    "event_writer_batch_size": 128,
+    "event_writer_queue_max": 8192,
+    "heartbeat_interval_seconds": 2.0,
+    "maintenance_worker_enabled": true,
+    "maintenance_worker_interval_seconds": 1.0,
+    "spool_read_chunk_bytes": 4194304,
+    "state_snapshot_interval_seconds": 300,
+    "state_snapshot_min_interval_seconds": 5,
+    "traffic_unchanged_write_interval_seconds": 300.0,
+    "traffic_write_cache_max_entries": 20000,
+    "traffic_write_min_interval_seconds": 10.0
+  },
+  "postgresql_mirrors": {
+    "batch_rows": 250,
+    "connect_timeout_seconds": 5,
+    "enabled": false,
+    "error_sleep_seconds": 10,
+    "idle_sleep_seconds": 0.5,
+    "targets": [],
+    "outbox_cleanup_seconds": 60,
+    "backfill_existing": true,
+    "backfill_batch_rows": 500
+  },
+  "process_activity": {
+    "enabled": true,
+    "snapshot_ttl_seconds": 2.0
+  },
+  "process_integrity": {
+    "custom_checksum_max_file_bytes": 268435456,
+    "custom_checksum_process_names": [
+      "node",
+      "nodejs",
+      "bun",
+      "deno",
+      "pm2"
+    ],
+    "custom_checksum_roots": [
+      "/opt/",
+      "/home/",
+      "/usr/local/",
+      "c:/programdata/chocolatey/",
+      "c:/users/"
+    ],
+    "custom_checksum_tracking_enabled": true,
+    "enabled": true,
+    "interval_seconds": 900,
+    "linux_package_manager_priority": [
+      "rpm",
+      "dnf",
+      "dpkg",
+      "apt"
+    ],
+    "linux_package_validation_enabled": true,
+    "max_findings_per_scan": 60,
+    "max_processes": 512,
+    "memory_map_jit_process_patterns": [
+      "node",
+      "next-server",
+      "pm2",
+      "bun",
+      "deno",
+      "java"
+    ],
+    "memory_map_validation_enabled": true,
+    "raw_memory_scan_enabled": false,
+    "scan_all_processes": true,
+    "windows_package_manager_priority": [
+      "choco"
+    ],
+    "windows_signature_validation_enabled": true
+  },
+  "quiet_after_seconds": 300,
+  "quiet_interval_backend_seconds": 6.0,
+  "quiet_interval_no_backend_seconds": 3.0,
+  "reverse_dns": {
+    "enabled": true,
+    "max_lookups_per_cycle": 256,
+    "timeout_seconds": 2.5,
+    "workers": 8
+  },
+  "short_lived_attribution": {
+    "enabled": true,
+    "interval_seconds": 30,
+    "process_cache_max_entries": 4096,
+    "process_cache_per_pid": 8,
+    "process_create_fallback_enabled": true,
+    "process_create_max_age_seconds": 30,
+    "scan_limit": 512,
+    "update_limit": 256
+  },
+  "spool_retention": {
+    "archive_after_seconds": 3600,
+    "archive_retention_days": 7,
+    "compresslevel": 6,
+    "enabled": true,
+    "interval_seconds": 300
+  },
+  "sqlite_slow_queries": {
+    "enabled": true,
+    "suppress_seconds": 60,
+    "threshold_ms": 250
+  },
+  "storage_retention": {
+    "aggregate_before_prune": true,
+    "aggregate_retention_days": 90,
+    "backend_network_connect_hours": 12,
+    "backend_process_create_hours": 6,
+    "delete_chunk_rows": 500,
+    "dry_run": false,
+    "enabled": true,
+    "inactive_socket_days": 1,
+    "interval_seconds": 900,
+    "low_disk_mode": true,
+    "low_severity_event_hours": 6,
+    "low_traffic_inactive_days": 2,
+    "low_traffic_lru_bytes": 65536,
+    "max_delete_per_table": 20000,
+    "persist_trace_context_sqlite": false
+  },
+  "track_ephemeral_udp": false,
+  "track_loopback": false,
+  "traffic_stats": {
+    "daily_retention_days": 30,
+    "daily_rollup_enabled": true,
+    "daily_rollup_interval_seconds": 300,
+    "detail_retention_hours": 24,
+    "enabled": true,
+    "windows_estats_enabled": true,
+    "windows_estats_fast_enable_seconds": 0.1
+  },
+  "watch_window_seconds": 60,
+  "database": {
+    "collector_backend": "sqlite",
+    "fleet_mirror_backend": "postgresql"
+  }
+}

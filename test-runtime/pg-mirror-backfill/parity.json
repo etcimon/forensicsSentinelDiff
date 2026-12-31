@@ -1,0 +1,72 @@
+{
+  "computer_id": "c7a6b6d8-3c94-486f-ae05-fd3d59af70b0",
+  "ok": true,
+  "sqlite_path": "test-runtime\\pg-mirror-backfill\\logs\\sentineldiff.sqlite",
+  "tables": {
+    "backend_event_retention_daily": {
+      "ok": true,
+      "postgres_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "postgres_rows": 0,
+      "sqlite_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "sqlite_rows": 0
+    },
+    "backend_events": {
+      "ok": true,
+      "postgres_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "postgres_rows": 0,
+      "sqlite_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "sqlite_rows": 0
+    },
+    "categories": {
+      "ok": true,
+      "postgres_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "postgres_rows": 0,
+      "sqlite_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "sqlite_rows": 0
+    },
+    "event_retention_daily": {
+      "ok": true,
+      "postgres_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "postgres_rows": 0,
+      "sqlite_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "sqlite_rows": 0
+    },
+    "events": {
+      "ok": true,
+      "postgres_digest": "9fe8a0a3056aebbae0a8ce2deb6f912c5811a9ad26a1225f9e1a06ee177662f4",
+      "postgres_rows": 1,
+      "sqlite_digest": "9fe8a0a3056aebbae0a8ce2deb6f912c5811a9ad26a1225f9e1a06ee177662f4",
+      "sqlite_rows": 1
+    },
+    "socket_retention_daily": {
+      "ok": true,
+      "postgres_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "postgres_rows": 0,
+      "sqlite_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "sqlite_rows": 0
+    },
+    "sockets": {
+      "ok": true,
+      "postgres_digest": "79e58d554a98302d49914bde06377cc871a78a1f4dbe9815bec4f5daf72b89f2",
+      "postgres_rows": 1,
+      "sqlite_digest": "79e58d554a98302d49914bde06377cc871a78a1f4dbe9815bec4f5daf72b89f2",
+      "sqlite_rows": 1
+    },
+    "traffic_daily": {
+      "ok": true,
+      "postgres_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "postgres_rows": 0,
+      "sqlite_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "sqlite_rows": 0
+    },
+    "traffic_stats": {
+      "ok": true,
+      "postgres_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "postgres_rows": 0,
+      "sqlite_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "sqlite_rows": 0
+    }
+  },
+  "target_key": "4660e596aa2ca64606895944",
+  "target_name": "bf"
+}

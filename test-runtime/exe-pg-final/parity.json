@@ -1,0 +1,72 @@
+{
+  "computer_id": "ead8a07d-0ecd-4c67-9da3-317ce0b7bb9b",
+  "ok": true,
+  "sqlite_path": "test-runtime\\exe-pg-final\\logs\\sentineldiff.sqlite",
+  "tables": {
+    "backend_event_retention_daily": {
+      "ok": true,
+      "postgres_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "postgres_rows": 0,
+      "sqlite_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "sqlite_rows": 0
+    },
+    "backend_events": {
+      "ok": true,
+      "postgres_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "postgres_rows": 0,
+      "sqlite_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "sqlite_rows": 0
+    },
+    "categories": {
+      "ok": true,
+      "postgres_digest": "46f239963fa620472026abdaf16ac3b8d965b94337920c0dbb5f14a9c37a4b32",
+      "postgres_rows": 378,
+      "sqlite_digest": "46f239963fa620472026abdaf16ac3b8d965b94337920c0dbb5f14a9c37a4b32",
+      "sqlite_rows": 378
+    },
+    "event_retention_daily": {
+      "ok": true,
+      "postgres_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "postgres_rows": 0,
+      "sqlite_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "sqlite_rows": 0
+    },
+    "events": {
+      "ok": true,
+      "postgres_digest": "0420ef6d999939507d0e26b1dd7141b1076cab76131be6ace9807c6e09d2a87f",
+      "postgres_rows": 5,
+      "sqlite_digest": "0420ef6d999939507d0e26b1dd7141b1076cab76131be6ace9807c6e09d2a87f",
+      "sqlite_rows": 5
+    },
+    "socket_retention_daily": {
+      "ok": true,
+      "postgres_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "postgres_rows": 0,
+      "sqlite_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "sqlite_rows": 0
+    },
+    "sockets": {
+      "ok": true,
+      "postgres_digest": "8abf90634636bb495b939d91cfc8619f875cc1ff61ef3aa5129dff48c4fac402",
+      "postgres_rows": 239,
+      "sqlite_digest": "8abf90634636bb495b939d91cfc8619f875cc1ff61ef3aa5129dff48c4fac402",
+      "sqlite_rows": 239
+    },
+    "traffic_daily": {
+      "ok": true,
+      "postgres_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "postgres_rows": 0,
+      "sqlite_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "sqlite_rows": 0
+    },
+    "traffic_stats": {
+      "ok": true,
+      "postgres_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "postgres_rows": 0,
+      "sqlite_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "sqlite_rows": 0
+    }
+  },
+  "target_key": "36d724de6e6d2fe142eac5da",
+  "target_name": "exefinal"
+}

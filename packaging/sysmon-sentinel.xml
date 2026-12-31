@@ -1,0 +1,13 @@
+<Sysmon schemaversion="4.90">
+  <HashAlgorithms>sha256</HashAlgorithms>
+  <CheckRevocation />
+  <EventFiltering>
+    <!-- Empty exclude rule sets mean no exclusions: collect these security-relevant classes. -->
+    <ProcessCreate onmatch="exclude"></ProcessCreate>
+    <NetworkConnect onmatch="exclude">
+      <DestinationIp condition="begin with">127.</DestinationIp>
+      <DestinationIp>::1</DestinationIp>
+    </NetworkConnect>
+    <DriverLoad onmatch="exclude"></DriverLoad>
+  </EventFiltering>
+</Sysmon>

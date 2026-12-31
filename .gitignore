@@ -1,0 +1,78 @@
+# === runtime state and evidence (sensitive / machine-local) ===
+logs/
+baseline/
+# response/ contains SOURCE files (firewall_response.py etc.) — runtime
+# response state lives in logs/, not here; nothing to ignore.
+spool/
+temp/
+test-system-manual/
+*.sqlite-journal
+
+# runtime SQLite databases — machine-local evidence/state.
+# Generic fixture/seed databases under test-runtime/ ARE tracked intentionally.
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+!test-runtime/**/*.sqlite
+!tests/**/*.sqlite
+
+# === log output project-wide ===
+*.log
+*.log.gz
+*.out
+!test-runtime/**/*.expected.out
+
+# === machine-specific scratch/test outputs ===
+tmp-*/
+tmp_*/
+sd-kernel-events-*.json
+mirror-debug-*.json
+
+# === build artifacts ===
+build/
+dist/
+packaging/build/
+packaging/dist/
+__pycache__/
+*.pyc
+*.pyo
+*.obj
+*.spec.bak
+
+# === OS noise ===
+Thumbs.db
+.DS_Store
+
+# === large analysis-evidence dumps (machine data, not project source) ===
+test-runtime/routine-analysis-*/
+test-runtime/windows-aggregate-analysis/
+test-runtime/aggregate-prune-test/analysis/
+test-runtime/sentineldiff-deploy.tar.gz
+test-runtime/sentineldiff-deploy.tgz
+tmp-pipcheck/
+
+# === runtime analysis output ===
+daily-summary.json
+daily-summary.md
+
+# === IP intelligence databases: NOT tracked ===
+# GeoLite2 MMDB redistribution is license-restricted and files exceed GitHub
+# size limits; CI downloads them through the configured mirror with caching.
+# ip2asn.sqlite (200MB+) is built from public data at runtime.
+*.mmdb
+ip2asn.sqlite
+domain-intel.sqlite
+logs/domain-cache/
+
+# === CI scratch ===
+ci-tmp/
+
+# === timestamped analysis/audit artifacts (generated per-run, not source) ===
+test-runtime/*-audit-*.json
+**/actionables-2*.json
+**/analysis-2*.md
+**/analysis-2*.json
+**/process-walk-*-2*.json
+**/*-retro-audit-*
+wu-diag.json
+wu-diag.md
